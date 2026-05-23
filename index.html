@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nisanima<33</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffb6c1; /* Pastel Pembe Arka Plan */
+            font-family: 'Press Start 2P', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* RETRO BEYAZ ZARF TASARIMI */
+        .envelope-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .envelope-container:hover {
+            transform: scale(1.08);
+        }
+
+        .envelope {
+            width: 180px;
+            height: 120px;
+            background-color: #ffffff;
+            border: 4px solid #000000;
+            position: relative;
+            box-shadow: 0 8px 0px rgba(0,0,0,0.15);
+        }
+
+        /* Zarfın Piksel Kapağı */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 86px solid transparent;
+            border-right: 86px solid transparent;
+            border-top: 60px solid #e5e5e5; /* Gölge efekti için hafif gri üst kapak */
+            transition: all 0.4s ease-in-out;
+            transform-origin: top;
+            z-index: 2;
+        }
+
+        /* Zarfın iç cebi görüntüsü */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 86px solid #ffffff;
+            border-right: 86px solid #ffffff;
+            border-bottom: 60px solid #f9f9f9;
+            z-index: 1;
+        }
+
+        /* Zarfın Üzerindeki Kırmızı Kalp Mühür */
+        .heart-seal {
+            position: absolute;
+            top: 45px;
+            left: 75px;
+            width: 30px;
+            height: 30px;
+            background-color: #ff4757;
+            z-index: 3;
+            border: 2px solid #000;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            transition: opacity 0.3s ease;
+        }
+
+        /* ZARF AÇILMA ANİMASYONU */
+        .envelope.open::before {
+            transform: rotateX(180px) translateY(-60px);
+            border-top-color: transparent;
+            border-bottom: 60px solid #ffffff;
+            z-index: 0;
+        }
+        .envelope.open .heart-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* MEKTUP İÇERİĞİ KUTUSU */
+        #letter {
+            display: none;
+            width: 85%;
+            max-width: 550px;
+            max-height: 75vh;
+            background: #ffffff;
+            color: #222222;
+            padding: 30px;
+            border: 5px solid #000000;
+            font-size: 11px;
+            line-height: 2;
+            overflow-y: auto;
+            position: absolute;
+            box-shadow: 0 12px 0px rgba(0,0,0,0.15);
+            animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            z-index: 10;
+        }
+
+        #letter h3 {
+            margin-top: 0;
+            color: #ff4757;
+            border-bottom: 3px dashed #000000;
+            padding-bottom: 12px;
+            font-size: 14px;
+        }
+
+        /* Mektubun aşağıdan yukarı fırlama efekti */
+        @keyframes popUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Yazının kaydırma çubuğunu (Scrollbar) piksel tarzı yapalım */
+        #letter::-webkit-scrollbar {
+            width: 8px;
+        }
+        #letter::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        #letter::-webkit-scrollbar-thumb {
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper">
+    
+    <div class="envelope-container" id="envelope-wrapper">
+        <div class="envelope" id="main-envelope">
+            <div class="heart-seal"></div>
+        </div>
+    </div>
+
+    <div id="letter">
+        <h3>Nisanım'a</h3>
+        <p>Lütfen bu mektubu okumadan önce spotiden gidip selvi boylum al yazmalım müziği açınız SÖZSÜZ OLANINDAN</p>
+        <p>Whatsapptan dumduz yazmak yerine emek verip bi websitesi yaparsam daha mutlu olursun diye düşüündüm o yüzden böyle bir şey yaptım aslında daha farklı bir tasarım yapmak istemiştim ama çok zor oldu o yüzden şimdilik bununla idare ediniz ltfn.... Bugün seni üzdügüm icin özur dilerim ozur dilemekten baska bir şey gelmiyor elimden çünkü sen benim en yakın arkadasımsın (ve bacım) halini hatrını sormam lazımdı ama gerçekten aklıma gelmedi neden akklıma gelmedi bilmiyorum yani belki empat yapamadığım bi konu olduğu için belki cevap vermemeni yoğun olmana yorduğum için düşünemedim yani bi açıklamam yok ama umarım iyisindir aklımın sende olması için bunu sana sormama da gerek yok çünkü bacımsın ;P buraya normal emoji koyup koyamaya cağımı bilimiyorum o yüzden böylr saçma sapan suratlar yapıcam klavyeden :d :D :S *_* -_- :/ böyle iste ayrıca umarım müziği açıp okuyosundur çünkü siteye ekleyemedim müzik indiremediğim için:((( ve de umarım bu site seni mutlu etmistir o zaman optum cnm bys ::::DDD </p>
+        
+        <p> - ipek babalugomuropro!</p>
+        <p style="text-align: right; margin-top: 30px; color: #ff4757;">love u... <3 </p>
+    </div>
+
+</div>
+
+<script>
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const envelope = document.getElementById('main-envelope');
+    const letter = document.getElementById('letter');
+
+    envelopeWrapper.addEventListener('click', () => {
+        // Zarf açılma animasyon sınıfını ekle
+        envelope.classList.add('open');
+
+        // 0.6 saniye sonra zarfı tamamen gizle ve mektubu yukarı fırlat
+        setTimeout(() => {
+            envelopeWrapper.style.display = 'none';
+            letter.style.display = 'block';
+        }, 600);
+    });
+</script>
+
+</body>
+</html>
